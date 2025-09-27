@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生日祝福</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: url('./007VyhZOgy1hz0pfgha9uj31wm2dse81.jpg') no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            width: 100%;
+        }
+
+        .login-form {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 500px;
+            width: 80%;
+            margin: 0 auto;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .birthday-card {
+            display: none;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 500px;
+            width: 80%;
+            margin: 0 auto;
+            animation: fadeIn 1s ease-out;
+        }
+
+        h1 {
+            color: #ff6b6b;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ff6b6b;
+            border-radius: 8px;
+            font-size: 1.1em;
+            box-sizing: border-box;
+        }
+
+        .message {
+            font-size: 1.2em;
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .name {
+            color: #ff6b6b;
+            font-weight: bold;
+            font-size: 1.4em;
+        }
+
+        .cake {
+            font-size: 4em;
+            margin: 20px 0;
+            animation: bounce 2s infinite;
+        }
+
+        .balloons {
+            position: absolute;
+            font-size: 2em;
+            z-index: 1;
+            animation: float 8s infinite ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(20px, -40px) rotate(10deg); }
+            50% { transform: translate(0, -80px) rotate(-10deg); }
+            75% { transform: translate(-20px, -40px) rotate(5deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+
+        .btn {
+            background: linear-gradient(to right, #ff6b6b, #ff8e53);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+            margin: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.6);
+        }
+
+        .music-controls {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .music-btn {
+            background: #4e54c8;
+            padding: 8px 15px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <!-- 装饰气球 -->
+    <div class="balloons" style="top: 10%; left: 10%; animation-delay: 0s;">🎈</div>
+    <div class="balloons" style="top: 20%; left: 90%; animation-delay: 1s;">🎈</div>
+    <div class="balloons" style="top: 70%; left: 5%; animation-delay: 2s;">🎈</div>
+    <div class="balloons" style="top: 80%; left: 85%; animation-delay: 3s;">🎈</div>
+    <div class="balloons" style="top: 40%; left: 95%; animation-delay: 4s;">🎈</div>
+
+    <!-- 登录表单 -->
+    <div class="container">
+        <div class="login-form" id="loginForm">
+            <h1>生日快乐！</h1>
+            <div class="form-group">
+                <input type="text" id="nameInput" placeholder="请输入姓名">
+            </div>
+            <div class="form-group">
+                <input type="password" id="birthdayInput" placeholder="请输入生日(YYYYMMDD)">
+            </div>
+            <button class="btn" onclick="checkCredentials()">查看祝福</button>
+        </div>
+
+        <!-- 生日祝福卡片 -->
+        <div class="birthday-card" id="birthdayCard">
+            <h1>生日快乐！</h1>
+            <div class="cake">🎂</div>
+            <div class="message">
+                生日快乐 我亲爱的姐姐，<br>
+                烟火向星辰，所愿皆成真<br>
+                愿你的每一岁都奔走在自己的热爱里！
+            </div>
+            <div class="message">
+                祝 <span class="name" id="userName">亲爱的朋友</span>：<br>
+                身体健康，考编顺利，<br>
+                岁岁欢喜，心想事成！
+            </div>
+            <button class="btn" onclick="showMessage()">送上祝福</button>
+            
+           
+        </div>
+    </div>
+
+    <!-- 音频元素 -->
+    <audio id="birthdayMusic" loop>
+        <source src="./9月27日.MP3" type="audio/mpeg">
+        您的浏览器不支持音频元素。
+    </audio>
+
+    <script>
+        // 获取音频元素
+        const music = document.getElementById('birthdayMusic');
+        const loginForm = document.getElementById('loginForm');
+        const birthdayCard = document.getElementById('birthdayCard');
+        const userNameElement = document.getElementById('userName');
+
+        // 页面加载完成后自动播放音乐
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                playMusic();
+            }, 1000);
+        });
+
+        // 检查用户名和生日
+        function checkCredentials() {
+            const nameInput = document.getElementById('nameInput').value;
+            const birthdayInput = document.getElementById('birthdayInput').value;
+
+            if (nameInput === '吴梦璐' && birthdayInput === '20000928') {
+                // 显示生日祝福页面
+                loginForm.style.display = 'none';
+                birthdayCard.style.display = 'block';
+                
+                // 更新用户名
+                userNameElement.textContent = nameInput;
+                
+                // 播放音乐
+                playMusic();
+            } else {
+                alert('姓名或生日不正确，请重新输入！');
+            }
+        }
+
+        // 播放音乐
+        function playMusic() {
+            music.play().catch(error => {
+                console.log("自动播放被阻止，需要用户交互: ", error);
+            });
+        }
+
+        // 暂停音乐
+        function pauseMusic() {
+            music.pause();
+        }
+
+        // 显示祝福消息
+        function showMessage() {
+            alert("🎉 祝吴梦璐生日快乐！愿你拥有美好的一年！ 🎉");
+        }
+
+        // 添加更多动态气球
+        document.addEventListener('DOMContentLoaded', function() {
+            const body = document.querySelector('body');
+            const emojis = ['🎈', '🎉', '🎁', '🎊'];
+            
+            for (let i = 0; i < 15; i++) {
+                const balloon = document.createElement('div');
+                balloon.className = 'balloons';
+                balloon.style.left = Math.random() * 100 + '%';
+                balloon.style.top = Math.random() * 100 + '%';
+                balloon.style.animationDelay = Math.random() * 5 + 's';
+                balloon.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                body.appendChild(balloon);
+            }
+        });
+
+        // 允许按回车键提交表单
+        document.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter' && loginForm.style.display !== 'none') {
+                checkCredentials();
+            }
+        });
+    </script>
+</body>
+</html>
